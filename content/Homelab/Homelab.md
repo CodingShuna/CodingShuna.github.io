@@ -12,7 +12,7 @@ The home server is a small Ubuntu machine that hosts Git, DNS with ad blocking, 
 
 | Building block | Job | Details |
 |---|---|---|
-| [[Server Base]] | Ubuntu 26.04 LTS, 15 GB RAM | Foundation, resources, folder layout |
+| [[Server Base]] | Ubuntu 26.04 LTS, 32 GB RAM | Foundation, resources, folder layout |
 | [[Caddy Reverse Proxy]] | One entry point per hostname | Internal CA for HTTPS |
 | [[Pi-hole DNS]] | DNS + ad blocker + local names | Wildcard `*.home.arpa` |
 | [[Gitea]] | My own Git server | Registration disabled |
