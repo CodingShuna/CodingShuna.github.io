@@ -19,3 +19,6 @@ I run Linux only (Arch / CachyOS on the desktop) and maintain two servers myself
 - [[Troubleshooting Log]] – real problems with symptom, cause and fix
 - [[Lessons Learned]] – the short version
 - [[Security Fundamentals]] – my notes on information security basics
+
+> [!note] Coming soon
+> More security write-ups are on the way – notes from Hack The Box and TryHackMe, analysis practice and what I learn along the way.

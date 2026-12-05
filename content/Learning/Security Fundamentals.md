@@ -6,6 +6,9 @@ tags: [security, learning, infosec, soc]
 
 My summary from working through an introductory information security course, written in my own words.
 
+> [!info] More to come
+> This is the first of my security notes – more write-ups on security analysis are coming soon.
+
 ## Security goals
 
 The classic **CIA triad** plus three goals that usually come along with it:
