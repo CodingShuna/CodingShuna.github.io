@@ -4,7 +4,7 @@ description: Documentation of my homelab, my projects and what I learned along t
 tags: [index]
 ---
 
-Hi, I'm **Roland** ([GitHub](https://github.com/CodingShuna)). This site is my public notebook: how my homelab is built, what my projects do, and - maybe most importantly - what broke and what I learned from it.
+Hi, I'm **CodingShuna** ([GitHub](https://github.com/CodingShuna)). This site is my public notebook: how my homelab is built, what my projects do, and - maybe most importantly - what broke and what I learned from it.
 
 I run Linux only (Arch / CachyOS on the desktop) and maintain two servers myself, one on **Ubuntu** and one on **Arch Linux**. My main interest is **cybersecurity analysis**; right now I'm also writing my own Linux distro and porting it to a Samsung Galaxy A51.
 
