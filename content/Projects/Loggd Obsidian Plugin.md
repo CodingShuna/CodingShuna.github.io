@@ -40,4 +40,4 @@ flowchart LR
 ## Learnings
 - **Idempotency for write APIs:** a key per POST makes retries after network errors safe.
 - **Stateful sync in Obsidian:** vault and editor events often fire several times. Per-file debounce timers and a set that ignores the plugin's own writes prevent read/write loops.
-- **Pragmatic typing:** only the core models are typed explicitly; many API responses are loosely typed – less effort, but weaker type safety at the edges.
+- **Pragmatic typing:** only the core models are typed explicitly; many API responses are loosely typed - less effort, but weaker type safety at the edges.

@@ -39,22 +39,22 @@ sequenceDiagram
     C-->>B: Response
 ```
 
-## `http://` in front of the name – or not
+## `http://` in front of the name - or not
 
 The prefix decides which port and protocol Caddy serves:
 
-- `http://gitea.home.arpa { … }` – Caddy only answers unencrypted on port 80. No certificate, no redirect to HTTPS.
-- `cockpit.home.arpa { … }` (no prefix) – Caddy automatically serves HTTPS on 443 and redirects port 80 there. For that it needs a certificate, here via `tls internal`.
+- `http://gitea.home.arpa { … }` - Caddy only answers unencrypted on port 80. No certificate, no redirect to HTTPS.
+- `cockpit.home.arpa { … }` (no prefix) - Caddy automatically serves HTTPS on 443 and redirects port 80 there. For that it needs a certificate, here via `tls internal`.
 
 That's why some of my services have `tls internal` and some don't.
 
 ## Internal CA instead of certificate warnings
 
-Normally Caddy fetches certificates from Let's Encrypt automatically. That doesn't work for `home.arpa`: the domain only exists inside my LAN, so Let's Encrypt can't validate it from outside. With `tls internal` Caddy runs its own small certificate authority and issues the certificate itself. Browsers don't know that CA, so they warn – until its root certificate is imported once on each client. After that: HTTPS without warnings and without a public domain. The encryption is real either way.
+Normally Caddy fetches certificates from Let's Encrypt automatically. That doesn't work for `home.arpa`: the domain only exists inside my LAN, so Let's Encrypt can't validate it from outside. With `tls internal` Caddy runs its own small certificate authority and issues the certificate itself. Browsers don't know that CA, so they warn - until its root certificate is imported once on each client. After that: HTTPS without warnings and without a public domain. The encryption is real either way.
 
 ## Upstreams that only speak HTTPS
 
-Some services (e.g. Portainer) only offer HTTPS with a self-signed certificate. Caddy would reject it because it can't verify it. `transport http { tls_insecure_skip_verify }` tells Caddy to skip that check for the connection *to the upstream*. The connection stays encrypted; only the upstream's identity isn't verified. That's acceptable here because both run on the same machine over `127.0.0.1`. (`transport http` is just where the setting lives in Caddy's syntax – it doesn't mean "unencrypted".)
+Some services (e.g. Portainer) only offer HTTPS with a self-signed certificate. Caddy would reject it because it can't verify it. `transport http { tls_insecure_skip_verify }` tells Caddy to skip that check for the connection *to the upstream*. The connection stays encrypted; only the upstream's identity isn't verified. That's acceptable here because both run on the same machine over `127.0.0.1`. (`transport http` is just where the setting lives in Caddy's syntax - it doesn't mean "unencrypted".)
 
 ## Why a reverse proxy at all?
 

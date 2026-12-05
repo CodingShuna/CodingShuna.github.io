@@ -1,6 +1,6 @@
 ---
 title: weekboard
-description: Weekly planner as a KDE Plasma 6 widget in QML – priorities, urgency, recurrence, activity heatmap and CalDAV sync.
+description: Weekly planner as a KDE Plasma 6 widget in QML - priorities, urgency, recurrence, activity heatmap and CalDAV sync.
 tags: [project, qml, javascript, qt, plasma, kde, caldav]
 ---
 
@@ -19,16 +19,16 @@ A desktop widget for KDE Plasma 6 that shows tasks and events in a week, day or 
 ## Architecture
 ```mermaid
 flowchart LR
-  A[main.qml – PlasmoidItem] -->|JSON.parse at start| B[Board.qml]
+  A[main.qml - PlasmoidItem] -->|JSON.parse at start| B[Board.qml]
   B -->|saved / settingsSaved| A
   A <-->|itemsJson / settingsJson| C[(Plasmoid.configuration)]
-  K[main.xml – KConfig schema] -.defines.-> C
-  B --> D[util.js – dates, recurrence, layout, stats]
+  K[main.xml - KConfig schema] -.defines.-> C
+  B --> D[util.js - dates, recurrence, layout, stats]
   B --> E[UI: ItemCard, Block, Heatmap, ItemDialog, SettingsPanel]
 ```
 
 ## Highlights
-- **Recurrence without duplicating data:** `occursOn()` computes occurrences from a rule (daily, Mon–Fri, weekly, monthly, custom weekdays) with an end date. Single occurrences are removed via an exception list, completed ones tracked per date.
+- **Recurrence without duplicating data:** `occursOn()` computes occurrences from a rule (daily, Mon-Fri, weekly, monthly, custom weekdays) with an end date. Single occurrences are removed via an exception list, completed ones tracked per date.
 - **Overlapping events in the day grid:** `layoutDay()` splits overlapping events into lanes, groups them into clusters and places them side by side.
 - **Streaks:** `stats()` derives the current streak and the best run from the completion history; the heatmap shows the last year in four intensity levels.
 - **Themes and settings migration:** four color presets, optional accent color, custom priority colors with hex validation. `mergeSettings()` upgrades old settings formats and falls back to defaults on invalid values.
@@ -37,6 +37,6 @@ flowchart LR
 - **CalDAV sync:** two-way with Radicale using `PROPFIND`/`GET`/`PUT`/`DELETE`, ETags, hash comparison and a conflict rule (server wins). Conversion between items and iCalendar lives in `ics.js`.
 
 ## Learnings
-- **State as a serialized list:** the whole item list is written to the Plasma config as one JSON string on every change. Simple and backend-free – but only scales to small data sets.
+- **State as a serialized list:** the whole item list is written to the Plasma config as one JSON string on every change. Simple and backend-free - but only scales to small data sets.
 - **Derive instead of copy:** occurrences are computed at display time instead of stored. Keeps storage small but demands careful date logic (ISO weeks, month boundaries, timezone-free `YYYY-MM-DD` keys).
 - **Backward-compatible settings:** config formats change during development and have to be migrated on load.

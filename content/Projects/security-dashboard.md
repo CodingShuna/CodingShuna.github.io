@@ -1,6 +1,6 @@
 ---
 title: security-dashboard
-description: Python dashboard for the home network – collects nmap, OPNsense and Suricata data and reports unusual activity as findings.
+description: Python dashboard for the home network - collects nmap, OPNsense and Suricata data and reports unusual activity as findings.
 tags: [project, python, fastapi, sqlite, docker, nmap, suricata, security]
 ---
 
@@ -12,7 +12,7 @@ In a home network it's hard to see which devices connect, which ports are open o
 ## Stack
 - **Python 3.11+** with type annotations and dataclasses
 - **FastAPI and uvicorn:** HTTP API and the static dashboard page, protected by a bearer token
-- **SQLite:** plenty for a home network – events, findings, baseline, collector status and a key-value store in one file
+- **SQLite:** plenty for a home network - events, findings, baseline, collector status and a key-value store in one file
 - **nmap:** ping scan for hosts and port scan for open ports; also yields MAC addresses within the same network
 - **Docker Compose:** runs with `network_mode: host` and `NET_RAW`/`NET_ADMIN`, because nmap has no ARP view of the LAN otherwise
 - **pytest and httpx:** scenario tests (events in, expected findings out) and API tests
@@ -44,6 +44,6 @@ flowchart LR
 - **API protection:** with a token set, a dependency checks every request using `hmac.compare_digest` (constant-time comparison).
 
 ## Learnings
-- **Fight false positives with a baseline, not rigid rules:** you don't have to register every home device up front – you consciously confirm only what's new.
+- **Fight false positives with a baseline, not rigid rules:** you don't have to register every home device up front - you consciously confirm only what's new.
 - **Security vs. functionality:** MAC addresses require host networking and raw capabilities for nmap, which widens the container's attack surface. The Compose file documents this trade-off right in the code.
-- **Separate collection from evaluation:** collectors only produce events, detectors only work on events. So detectors can be tested with pure event sequences – no real network or nmap needed.
+- **Separate collection from evaluation:** collectors only produce events, detectors only work on events. So detectors can be tested with pure event sequences - no real network or nmap needed.

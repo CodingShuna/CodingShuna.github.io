@@ -13,7 +13,7 @@ Part of [[Homelab]].
 address=/home.arpa/<server-ip>
 ```
 
-So every new name `anything.home.arpa` automatically points to the server, and [[Caddy Reverse Proxy]] routes it from there. A new service only needs a Caddy entry – no DNS change at all.
+So every new name `anything.home.arpa` automatically points to the server, and [[Caddy Reverse Proxy]] routes it from there. A new service only needs a Caddy entry - no DNS change at all.
 
 - `home.arpa` is the domain reserved for home networks (RFC 8375), so it never collides with real domains.
 - Side effect: network-wide ad and tracker blocking.

@@ -5,7 +5,7 @@ tags: [homelab, docker, containers, matrix, docker-compose, portainer]
 date: 2026-10-12
 ---
 
-Part of [[Homelab]]. Live view: [[Container Widget]]. Snapshot from October 2026 – the numbers grow over time.
+Part of [[Homelab]]. Live view: [[Container Widget]]. Snapshot from October 2026 - the numbers grow over time.
 
 | Machine | Containers | Role |
 |---|---|---|
@@ -23,7 +23,7 @@ The VPS and the home server are **two separate servers** with different jobs.
 | `openproject` | Project management |
 | `windows` + proxy | Windows in a container (for the odd Windows-only tool) |
 
-## VPS – self-hosted Matrix chat
+## VPS - self-hosted Matrix chat
 
 A fully self-hosted Matrix stack with bridges to other messengers:
 
@@ -66,6 +66,6 @@ flowchart LR
 
 ## Home server
 
-`caddy`, `pihole`, `gitea`, `books` – details in [[Caddy Reverse Proxy]], [[Pi-hole DNS]], [[Gitea]] and [[Book_DB]]. Added later: `radicale` ([[Radicale Calendar Sync]]).
+`caddy`, `pihole`, `gitea`, `books` - details in [[Caddy Reverse Proxy]], [[Pi-hole DNS]], [[Gitea]] and [[Book_DB]]. Added later: `radicale` ([[Radicale Calendar Sync]]).
 
 Plus the Plane stack with 12 containers (`web`, `space`, `admin`, `live`, `api`, `worker`, `beat-worker`, `plane-db`, `plane-redis`, `plane-mq`, `plane-minio`, `proxy`), see [[Plane]].

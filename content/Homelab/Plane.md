@@ -15,7 +15,7 @@ The official Compose stack from the Plane release (`docker-compose.yml` + `varia
 |---|---|
 | `web`, `space`, `admin`, `live` | Frontend, public view, admin UI ("god mode"), live server |
 | `api`, `worker`, `beat-worker` | Django backend, background jobs, scheduler |
-| `migrator` | Database migration – runs once at startup and exits |
+| `migrator` | Database migration - runs once at startup and exits |
 | `plane-db` | PostgreSQL 15 |
 | `plane-redis` | Valkey (Redis-compatible) as cache |
 | `plane-mq` | RabbitMQ as message queue |
@@ -45,7 +45,7 @@ Directory `~/plane` on the home server, started with `docker compose up -d`.
 
 Changed values in `.env` (permissions 600):
 
-- `APP_DOMAIN=plane.home.arpa` – `WEB_URL` and `CORS_ALLOWED_ORIGINS` derive from it
+- `APP_DOMAIN=plane.home.arpa` - `WEB_URL` and `CORS_ALLOWED_ORIGINS` derive from it
 - `SECRET_KEY`, `LIVE_SERVER_SECRET_KEY` and the Postgres password regenerated with `openssl rand -hex` (the defaults are publicly known)
 - `DATABASE_URL` set explicitly, because the default has the password `plane` hard-coded and wouldn't match the new one
 
@@ -53,12 +53,12 @@ Changed in the Compose file:
 
 - The Plane proxy publishes only a loopback port instead of `80` and `443`. Those two are taken by the host's Caddy, and loopback follows the same principle as all other services.
 
-Route in the Caddyfile, then `caddy reload` – no restart needed. Name resolution needed nothing at all: the `*.home.arpa` wildcard in [[Pi-hole DNS]] already covers it.
+Route in the Caddyfile, then `caddy reload` - no restart needed. Name resolution needed nothing at all: the `*.home.arpa` wildcard in [[Pi-hole DNS]] already covers it.
 
 ## Operation
 
 - The first start takes one to two minutes: the `migrator` builds the database schema, meanwhile the API answers with 502.
-- The instance is set up once via `/god-mode/` (create the admin account). The account only exists in the local database – no link to a Plane cloud account.
+- The instance is set up once via `/god-mode/` (create the admin account). The account only exists in the local database - no link to a Plane cloud account.
 - Access only from the home network.
 - Data lives in named Docker volumes (`pgdata`, `uploads`, `redisdata`, …).
 - Updating: fetch the new release files, `docker compose pull && docker compose up -d`.
@@ -72,4 +72,4 @@ Route in the Caddyfile, then `caddy reload` – no restart needed. Name resoluti
 ## Still open
 
 - Backups of the volumes (Postgres dump and MinIO data) aren't set up yet.
-- Mail (invites, password reset) isn't configured – not needed for a single user.
+- Mail (invites, password reset) isn't configured - not needed for a single user.

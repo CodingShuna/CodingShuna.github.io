@@ -1,11 +1,11 @@
 ---
 title: Radicale Calendar Sync
-description: Own CalDAV server behind Caddy – desktop calendar widget and phone stay in sync without a cloud.
+description: Own CalDAV server behind Caddy - desktop calendar widget and phone stay in sync without a cloud.
 tags: [homelab, radicale, caldav, calendar, docker, sync, android, qml]
 date: 2026-11-29
 ---
 
-Part of [[Homelab]]. The calendar in [[weekboard]] (a KDE Plasma widget) and my phone should show the same events – without Google or any other cloud. So **Radicale** runs as a CalDAV server on the home server under `kalender.home.arpa`.
+Part of [[Homelab]]. The calendar in [[weekboard]] (a KDE Plasma widget) and my phone should show the same events - without Google or any other cloud. So **Radicale** runs as a CalDAV server on the home server under `kalender.home.arpa`.
 
 ## Setup
 

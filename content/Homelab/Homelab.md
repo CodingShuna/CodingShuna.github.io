@@ -1,10 +1,10 @@
 ---
 title: Homelab
-description: Overview of my homelab – home server, PC and VPS with 30+ Docker containers.
+description: Overview of my homelab - home server, PC and VPS with 30+ Docker containers.
 tags: [homelab, selfhosting, docker, linux, networking]
 ---
 
-My homelab consists of three machines: my **PC**, a public **VPS** and a **home server** in my LAN – together running 30+ containers (see [[Docker Overview]], live view in [[Container Widget]]). The notes below mostly describe the **home server**. The VPS (Matrix chat) is a separate machine with its own job. Both servers are maintained entirely by me.
+My homelab consists of three machines: my **PC**, a public **VPS** and a **home server** in my LAN - together running 30+ containers (see [[Docker Overview]], live view in [[Container Widget]]). The notes below mostly describe the **home server**. The VPS (Matrix chat) is a separate machine with its own job. Both servers are maintained entirely by me.
 
 The home server is a small Ubuntu machine that hosts Git, DNS with ad blocking, file sync, server management, project management, a calendar server and my own web app. Everything runs with Docker Compose, everything sits behind a reverse proxy, and everything is reachable under its own `*.home.arpa` name.
 

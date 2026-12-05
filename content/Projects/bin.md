@@ -39,6 +39,6 @@ flowchart LR
 - **Concurrency via locks:** several scripts use `flock -n` so sync and docs runs never overlap.
 
 ## Learnings
-- **Idempotency via state files:** a hash comparison plus timestamp avoids needless regeneration and API calls – important for timer runs without user interaction.
+- **Idempotency via state files:** a hash comparison plus timestamp avoids needless regeneration and API calls - important for timer runs without user interaction.
 - **Defensive shell scripting:** `set -u` and `set -o pipefail`, `timeout` on network and CLI calls, and distinct exit codes (not configured, unreachable, push failed) make failures in timer runs easy to narrow down.
-- **Secret protection on several layers:** the files actually being committed are checked – not just the `.gitignore`.
+- **Secret protection on several layers:** the files actually being committed are checked - not just the `.gitignore`.

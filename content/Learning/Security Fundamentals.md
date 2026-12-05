@@ -1,13 +1,13 @@
 ---
 title: Security Fundamentals
-description: My notes on information security basics – security goals, domains, roles and SOC tiers.
+description: My notes on information security basics - security goals, domains, roles and SOC tiers.
 tags: [security, learning, infosec, soc]
 ---
 
 My summary from working through an introductory information security course, written in my own words.
 
 > [!info] More to come
-> This is the first of my security notes – more write-ups on security analysis are coming soon.
+> This is the first of my security notes - more write-ups on security analysis are coming soon.
 
 ## Security goals
 
@@ -24,11 +24,11 @@ The classic **CIA triad** plus three goals that usually come along with it:
 
 ## Security domains
 
-Information security is usually split into areas such as **device security**, **data security**, **network security** and **application security** – plus operational topics like **OpSec**, **disaster recovery / business continuity** and **IoT security**.
+Information security is usually split into areas such as **device security**, **data security**, **network security** and **application security** - plus operational topics like **OpSec**, **disaster recovery / business continuity** and **IoT security**.
 
 ## Assessing risk
 
-To assess risk means to systematically **identify**, **analyze** and **evaluate** events that could cause harm – and then decide what to do about them (reduce, transfer, avoid or accept).
+To assess risk means to systematically **identify**, **analyze** and **evaluate** events that could cause harm - and then decide what to do about them (reduce, transfer, avoid or accept).
 
 ## Teams
 

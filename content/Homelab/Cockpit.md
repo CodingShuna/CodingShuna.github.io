@@ -23,7 +23,7 @@ sequenceDiagram
     C->>K: Forward with X-Forwarded-Proto: https
     K-->>C: Login ok, cookie with Secure flag
     C-->>B: Cookie accepted (HTTPS)
-    Note over B,K: Over plain HTTP the browser drops the Secure cookie – login loop
+    Note over B,K: Over plain HTTP the browser drops the Secure cookie - login loop
 ```
 
 How I got to the final solution: [[Lessons Learned]].

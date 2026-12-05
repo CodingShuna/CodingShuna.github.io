@@ -1,13 +1,13 @@
 ---
 title: Syncthing and Obsidian
-description: Note sync without a cloud – Syncthing and Obsidian between my devices.
+description: Note sync without a cloud - Syncthing and Obsidian between my devices.
 tags: [homelab, syncthing, obsidian, notes]
 ---
 
 Part of [[Homelab]].
 
 - Syncthing runs as a systemd service; its web UI only on loopback and reachable via [[Caddy Reverse Proxy]]
-- My Obsidian vault lives on the server and is synced between my devices – directly, encrypted, without a cloud provider
+- My Obsidian vault lives on the server and is synced between my devices - directly, encrypted, without a cloud provider
 - The server is the always-on node, so devices never need to be online at the same time
 
 ```mermaid

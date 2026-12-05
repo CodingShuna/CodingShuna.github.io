@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting Log
-description: Real problems from building my homelab – symptom, cause, fix and status.
+description: Real problems from building my homelab - symptom, cause, fix and status.
 tags: [homelab, server, troubleshooting, linux, ssh, networking, dhcp]
 date: 2026-10-12
 ---
@@ -144,7 +144,7 @@ See also [[Cockpit]].
 
 ### Own CA on every device
 - **Problem:** Caddy's root certificate has to be installed and trusted on every device.
-- **Alternative:** a public certificate via my own domain with a DNS challenge – I didn't find a ready-made Caddy plugin for my DNS provider.
+- **Alternative:** a public certificate via my own domain with a DNS challenge - I didn't find a ready-made Caddy plugin for my DNS provider.
 - **Status:** open, decision pending.
 
 ## Calendar sync
@@ -173,7 +173,7 @@ See [[Radicale Calendar Sync]].
 See [[Syncthing and Obsidian]].
 
 ### Opened the wrong web UI
-- **Cause:** `localhost` always means the local machine – and my PC had its own Syncthing.
+- **Cause:** `localhost` always means the local machine - and my PC had its own Syncthing.
 - **Fix:** open the server's UI via its internal name or a tunnel to a different local port.
 - **Status:** solved
 

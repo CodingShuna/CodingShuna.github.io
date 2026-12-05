@@ -7,7 +7,7 @@ tags: [homelab, git, gitea, selfhosting, security]
 Part of [[Homelab]]. My own Git server under `gitea.home.arpa`, reachable via [[Caddy Reverse Proxy]].
 
 - Web UI only on loopback; Git over SSH on its own port so the system's SSH service stays untouched
-- **Registration disabled** (`DISABLE_REGISTRATION`) – only accounts I create myself
+- **Registration disabled** (`DISABLE_REGISTRATION`) - only accounts I create myself
 - Data in a bind mount (`./data`), timezone taken from the host
 - Before reworking the config I took a full `gitea dump` (see [[Lessons Learned]])
 

@@ -41,12 +41,12 @@ Code lives in [[Gitea]], the data is deliberately *not* in the repo. Behind [[Ca
 
 ## Highlights
 - **Separate read and write paths:** the read connection is read-only. Writes use their own connection, check the hostname against an allow list and create a backup automatically before the first write after each start; the 10 newest backups are kept.
-- **Automatic schema migrations:** pending migrations are applied at server start, with a backup first. The history shows how the schema evolved in production – publisher changes per volume, binding info, how half volumes (e.g. 5.5) count.
+- **Automatic schema migrations:** pending migrations are applied at server start, with a backup first. The history shows how the schema evolved in production - publisher changes per volume, binding info, how half volumes (e.g. 5.5) count.
 - **Business logic in the database:** progress, spending per month/year, duplicates, pre-orders and wish list are SQL views (`v_edition_progress`, `v_spend_year`, `v_duplicates`, …). The UI does no counting of its own.
 - **Containerized:** the build stage builds the UI, the runtime image only contains Node, server, schema and migrations. A healthcheck probes the API, the container runs as an unprivileged user.
 - **Reproducible demo data:** a Python script generates a demo database with about 20 series and 430 books, so the UI can be shown without my real collection.
 
 ## Learnings
 - **File permissions with Docker volumes:** a missing data directory in the repo made Docker create it as root. Fix: commit the `data/` folder with a `.gitkeep`.
-- **Schema changes as numbered migrations:** a broken migration was replaced by a new one (004 supersedes 003) instead of rewriting history – keeps existing databases consistent.
+- **Schema changes as numbered migrations:** a broken migration was replaced by a new one (004 supersedes 003) instead of rewriting history - keeps existing databases consistent.
 - **Separate data from code:** the production database stays outside the repo (`.gitignore`, volume), while demo data can be generated.

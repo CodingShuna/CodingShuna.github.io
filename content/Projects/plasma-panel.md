@@ -1,6 +1,6 @@
 ---
 title: plasma-panel
-description: Two KDE Plasma 6 widgets for a vertical panel – system stats (CPU, RAM, GPU, network) and Docker status, local and via the Portainer API.
+description: Two KDE Plasma 6 widgets for a vertical panel - system stats (CPU, RAM, GPU, network) and Docker status, local and via the Portainer API.
 tags: [project, qml, shell, plasma, docker, portainer, monitoring]
 ---
 
@@ -12,7 +12,7 @@ On a vertical KDE Plasma panel I want to see the system state without opening a 
 ## Stack
 - **QML with the Plasma 6 API** (PlasmoidItem, Kirigami): native look and feel
 - **POSIX shell** for the system sampler: reads `/proc`, `/sys` and `nvidia-smi`. If `nvidia-smi` is missing, GPU values fall back to 0.
-- **Docker CLI** for local containers and the **Portainer REST API** (via `curl`) for the server – one central endpoint, no SSH needed
+- **Docker CLI** for local containers and the **Portainer REST API** (via `curl`) for the server - one central endpoint, no SSH needed
 - **Symlink installer:** the repo stays the source of truth; Plasma and `~/.local/bin` point to it via `ln -sfn`
 
 ## Architecture
@@ -35,7 +35,7 @@ flowchart LR
 - **Two standalone Plasma 6 applets** with compact and full representation.
 - **Color thresholds per metric:** `lvl()` colors CPU, temperature, RAM and VRAM by configurable warning/critical limits (green, yellow, red), readable at a glance in a narrow panel.
 - **Network rate from counter deltas:** the sampler stores counters in `$XDG_RUNTIME_DIR` and computes CPU load and throughput from the difference to the previous call.
-- **Busy state for container controls:** each start/stop button locks until the command returns, then triggers a targeted refresh – no double clicks, no stale display.
+- **Busy state for container controls:** each start/stop button locks until the command returns, then triggers a targeted refresh - no double clicks, no stale display.
 - **No credentials in the repo:** the Portainer token lives outside the repo; `.gitignore` excludes `.env`, keys and certificates.
 
 ## Learnings

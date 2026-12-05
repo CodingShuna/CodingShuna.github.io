@@ -1,11 +1,11 @@
 ---
 title: "Desktop Switch: Hyprland → KDE Plasma"
-description: Moving my CachyOS desktop from Hyprland to KDE Plasma 6 – customization, own widgets and debugging along the way.
+description: Moving my CachyOS desktop from Hyprland to KDE Plasma 6 - customization, own widgets and debugging along the way.
 tags: [linux, cachyos, arch, kde-plasma, hyprland, troubleshooting]
 date: 2026-11-14
 ---
 
-**Goal:** a modern, gaming-ready desktop on CachyOS (Arch) with less friction – plus a homelab that's easy to reach with a container overview.
+**Goal:** a modern, gaming-ready desktop on CachyOS (Arch) with less friction - plus a homelab that's easy to reach with a container overview.
 
 ## Desktop
 
@@ -20,7 +20,7 @@ date: 2026-11-14
 ## Own Plasma widgets (QML)
 
 - System stats bar: CPU, RAM, GPU, VRAM, temperatures, network
-- Docker widget with start/stop, "open compose file" and web links – local containers and server containers via the Portainer API
+- Docker widget with start/stop, "open compose file" and web links - local containers and server containers via the Portainer API
 
 Both live in [[plasma-panel]]; more widgets: [[weekboard]], [[codeclock]]. The whole setup is versioned in [[dotfiles]].
 

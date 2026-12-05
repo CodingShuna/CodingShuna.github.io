@@ -13,7 +13,7 @@ A desktop widget for KDE Plasma 6 that shows time and date not as a normal clock
 - **QML / Qt Quick:** declarative UI, no build step needed for a plasmoid
 - **Plasma 6 API:** manifest with `X-Plasma-API-Minimum-Version: 6.0`
 - **JavaScript in QML:** time logic (`Date`, 12-hour conversion, month names)
-- **Qt rich text:** syntax colors via small HTML fragments – no parser needed
+- **Qt rich text:** syntax colors via small HTML fragments - no parser needed
 - **Shell (`install.sh`):** install or upgrade via `kpackagetool6`
 - **Font:** JetBrainsMono Nerd Font
 
@@ -35,6 +35,6 @@ flowchart TD
 - **Visual test without a desktop:** `dev/test.qml` renders the component via `grabToImage` and saves a PNG.
 
 ## Learnings
-- **Bindings instead of state:** the whole display is one computed property – a single timer tick updates everything.
+- **Bindings instead of state:** the whole display is one computed property - a single timer tick updates everything.
 - **Plasma 6 migration:** imports like `org.kde.plasma.plasmoid` are Plasma-6-specific; the minimum version in the manifest makes that dependency explicit.
 - **Rich text as a lightweight highlighter:** for a small fixed layout HTML markup is enough. The inserted values are numbers or fixed month names, so no extra escaping is needed.

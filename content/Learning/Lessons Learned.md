@@ -8,11 +8,11 @@ From building my [[Homelab]]. All problems with symptom, cause, fix and status: 
 
 ## Cockpit behind a reverse proxy
 
-Several attempts until it worked: first a plain HTTP proxy, then tweaking host headers and origins, because Cockpit only accepts WebSockets from allowed origins. The clean solution was HTTPS via the internal CA of [[Caddy Reverse Proxy]] plus matching `Origins` and `ProtocolHeader` in the Cockpit config. Takeaway: with login problems behind a proxy, check origin, protocol header and host first – don't touch passwords.
+Several attempts until it worked: first a plain HTTP proxy, then tweaking host headers and origins, because Cockpit only accepts WebSockets from allowed origins. The clean solution was HTTPS via the internal CA of [[Caddy Reverse Proxy]] plus matching `Origins` and `ProtocolHeader` in the Cockpit config. Takeaway: with login problems behind a proxy, check origin, protocol header and host first - don't touch passwords.
 
 ## Mounts and config files
 
-Don't edit single bind-mounted files with `sed -i` (new inode – the container keeps seeing the old file). Write with `cat >` or mount the folder instead. Details: [[Troubleshooting Log]].
+Don't edit single bind-mounted files with `sed -i` (new inode - the container keeps seeing the old file). Write with `cat >` or mount the folder instead. Details: [[Troubleshooting Log]].
 
 ## Network problems in order
 
@@ -28,7 +28,7 @@ Before changing the [[Gitea]] configuration (new root URL, SSH domain) I took a 
 
 ## Clean up small mistakes carefully
 
-Typos in the terminal had created oddly named files in my home directory. Look at them with `ls`/`head` first, then delete them specifically – never blindly with wildcards.
+Typos in the terminal had created oddly named files in my home directory. Look at them with `ls`/`head` first, then delete them specifically - never blindly with wildcards.
 
 ## Bind ports deliberately
 
@@ -36,7 +36,7 @@ Bind services to `127.0.0.1` and only let the proxy face the network. Where that
 
 ## Pin down your network config
 
-A server suddenly unreachable turned out to be DHCP handing out a new IP – the old one was scattered across SSH config, Pi-hole and Compose files. Fix: a fixed address via DHCP reservation instead of IPs spread across configs.
+A server suddenly unreachable turned out to be DHCP handing out a new IP - the old one was scattered across SSH config, Pi-hole and Compose files. Fix: a fixed address via DHCP reservation instead of IPs spread across configs.
 
 ## Check where a name really points
 
